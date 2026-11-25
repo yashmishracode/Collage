@@ -1,0 +1,1435 @@
+1. SUM OF ARRAY ELEMENTS
+------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}
+
+
+2. INSERT AN ELEMENT AT A SPECIFIED POSITION
+---------------------------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, pos, value;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Array before insertion:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nEnter position (1 to %d): ", n + 1);
+    scanf("%d", &pos);
+
+    printf("Enter element to insert: ");
+    scanf("%d", &value);
+
+    if(pos < 1 || pos > n + 1)
+    {
+        printf("Invalid position\n");
+    }
+    else
+    {
+        for(i = n; i >= pos; i--)
+            a[i] = a[i - 1];
+
+        a[pos - 1] = value;
+        n++;
+
+        printf("Array after insertion:\n");
+        for(i = 0; i < n; i++)
+            printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+
+3. DELETE AN ELEMENT FROM A SPECIFIED POSITION
+----------------------------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, pos;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Array before deletion:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    printf("\nEnter position to delete (1 to %d): ", n);
+    scanf("%d", &pos);
+
+    if(pos < 1 || pos > n)
+    {
+        printf("Invalid position\n");
+    }
+    else
+    {
+        for(i = pos - 1; i < n - 1; i++)
+            a[i] = a[i + 1];
+
+        n--;
+
+        printf("Array after deletion:\n");
+        for(i = 0; i < n; i++)
+            printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+
+4. LINEAR SEARCH
+----------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, key, found = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    for(i = 0; i < n; i++)
+    {
+        if(a[i] == key)
+        {
+            printf("Element found at position %d\n", i + 1);
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+        printf("Element not found\n");
+
+    return 0;
+}
+
+
+5. SORT ARRAY IN ASCENDING ORDER
+--------------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, j, temp;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Array before sorting:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    for(i = 0; i < n - 1; i++)
+    {
+        for(j = i + 1; j < n; j++)
+        {
+            if(a[i] > a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+
+    printf("\nArray after sorting:\n");
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+
+6. SUM AND DIFFERENCE OF TWO MATRICES
+--------------------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], b[10][10], sum[10][10], diff[10][10];
+    int r, c, i, j;
+
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    printf("Enter first matrix:\n");
+    for(i = 0; i < r; i++)
+        for(j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter second matrix:\n");
+    for(i = 0; i < r; i++)
+        for(j = 0; j < c; j++)
+            scanf("%d", &b[i][j]);
+
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+        {
+            sum[i][j] = a[i][j] + b[i][j];
+            diff[i][j] = a[i][j] - b[i][j];
+        }
+    }
+
+    printf("Sum matrix:\n");
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+            printf("%d ", sum[i][j]);
+        printf("\n");
+    }
+
+    printf("Difference matrix:\n");
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+            printf("%d ", diff[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+7. MATRIX MULTIPLICATION
+------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], b[10][10], c[10][10];
+    int r1, c1, r2, c2, i, j, k;
+
+    printf("Enter rows and columns of first matrix: ");
+    scanf("%d %d", &r1, &c1);
+
+    printf("Enter rows and columns of second matrix: ");
+    scanf("%d %d", &r2, &c2);
+
+    if(c1 != r2)
+    {
+        printf("Matrix multiplication is not possible\n");
+        return 0;
+    }
+
+    printf("Enter first matrix:\n");
+    for(i = 0; i < r1; i++)
+        for(j = 0; j < c1; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter second matrix:\n");
+    for(i = 0; i < r2; i++)
+        for(j = 0; j < c2; j++)
+            scanf("%d", &b[i][j]);
+
+    for(i = 0; i < r1; i++)
+    {
+        for(j = 0; j < c2; j++)
+        {
+            c[i][j] = 0;
+
+            for(k = 0; k < c1; k++)
+                c[i][j] = c[i][j] + a[i][k] * b[k][j];
+        }
+    }
+
+    printf("Resultant matrix:\n");
+    for(i = 0; i < r1; i++)
+    {
+        for(j = 0; j < c2; j++)
+            printf("%d ", c[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+8. POINTERS USING AN ARRAY
+--------------------------
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i;
+    int *p;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    p = a;
+
+    printf("Array elements and their addresses:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Element = %d, Address = %p\n", *(p + i), (void *)(p + i));
+    }
+
+    return 0;
+}
+
+
+9. STUDENT INFORMATION USING STRUCTURE
+---------------------------------------
+
+#include <stdio.h>
+
+struct Student
+{
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main()
+{
+    struct Student s;
+
+    printf("Enter roll number: ");
+    scanf("%d", &s.roll);
+
+    printf("Enter name: ");
+    scanf(" %[^\n]", s.name);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+
+    printf("\nStudent Details\n");
+    printf("Roll Number: %d\n", s.roll);
+    printf("Name: %s\n", s.name);
+    printf("Marks: %.2f\n", s.marks);
+
+    return 0;
+}
+
+
+10. STACK USING ARRAY
+---------------------
+
+#include <stdio.h>
+
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+void push()
+{
+    int value;
+
+    if(top == MAX - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+
+        top++;
+        stack[top] = value;
+
+        printf("%d pushed into stack\n", value);
+    }
+}
+
+void pop()
+{
+    if(top == -1)
+    {
+        printf("Stack Underflow\n");
+    }
+    else
+    {
+        printf("%d popped from stack\n", stack[top]);
+        top--;
+    }
+}
+
+void peek()
+{
+    if(top == -1)
+        printf("Stack is empty\n");
+    else
+        printf("Top element = %d\n", stack[top]);
+}
+
+void display()
+{
+    int i;
+
+    if(top == -1)
+    {
+        printf("Stack is empty\n");
+    }
+    else
+    {
+        printf("Stack elements:\n");
+
+        for(i = top; i >= 0; i--)
+            printf("%d ", stack[i]);
+
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        printf("\n1. PUSH\n");
+        printf("2. POP\n");
+        printf("3. PEEK\n");
+        printf("4. DISPLAY\n");
+        printf("5. EXIT\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                peek();
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice\n");
+        }
+
+    } while(choice != 5);
+
+    return 0;
+}
+
+
+11. QUEUE USING ARRAY
+---------------------
+
+#include <stdio.h>
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+void enqueue()
+{
+    int value;
+
+    if(rear == MAX - 1)
+    {
+        printf("Queue Overflow\n");
+    }
+    else
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+
+        if(front == -1)
+            front = 0;
+
+        rear++;
+        queue[rear] = value;
+
+        printf("%d inserted into queue\n", value);
+    }
+}
+
+void dequeue()
+{
+    if(front == -1 || front > rear)
+    {
+        printf("Queue Underflow\n");
+    }
+    else
+    {
+        printf("%d deleted from queue\n", queue[front]);
+        front++;
+
+        if(front > rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+    }
+}
+
+void peek()
+{
+    if(front == -1 || front > rear)
+        printf("Queue is empty\n");
+    else
+        printf("Front element = %d\n", queue[front]);
+}
+
+void display()
+{
+    int i;
+
+    if(front == -1 || front > rear)
+    {
+        printf("Queue is empty\n");
+    }
+    else
+    {
+        printf("Queue elements:\n");
+
+        for(i = front; i <= rear; i++)
+            printf("%d ", queue[i]);
+
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        printf("\n1. ENQUEUE\n");
+        printf("2. DEQUEUE\n");
+        printf("3. PEEK\n");
+        printf("4. DISPLAY\n");
+        printf("5. EXIT\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                enqueue();
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                peek();
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice\n");
+        }
+
+    } while(choice != 5);
+
+    return 0;
+}
+
+
+12. INFIX TO POSTFIX USING STACK
+--------------------------------
+
+#include <stdio.h>
+
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+void push(char ch)
+{
+    top++;
+    stack[top] = ch;
+}
+
+char pop()
+{
+    char ch = stack[top];
+    top--;
+    return ch;
+}
+
+char peek()
+{
+    return stack[top];
+}
+
+int precedence(char ch)
+{
+    if(ch == '^')
+        return 3;
+    else if(ch == '*' || ch == '/')
+        return 2;
+    else if(ch == '+' || ch == '-')
+        return 1;
+    else
+        return 0;
+}
+
+int main()
+{
+    char infix[MAX], postfix[MAX];
+    int i = 0, j = 0;
+    char ch;
+
+    printf("Enter infix expression: ");
+    scanf("%s", infix);
+
+    while(infix[i] != '\0')
+    {
+        ch = infix[i];
+
+        if((ch >= 'A' && ch <= 'Z') ||
+           (ch >= 'a' && ch <= 'z') ||
+           (ch >= '0' && ch <= '9'))
+        {
+            postfix[j] = ch;
+            j++;
+        }
+        else if(ch == '(')
+        {
+            push(ch);
+        }
+        else if(ch == ')')
+        {
+            while(top != -1 && peek() != '(')
+            {
+                postfix[j] = pop();
+                j++;
+            }
+
+            if(top != -1 && peek() == '(')
+                pop();
+        }
+        else
+        {
+            while(top != -1 && peek() != '(' &&
+                  precedence(peek()) >= precedence(ch))
+            {
+                postfix[j] = pop();
+                j++;
+            }
+
+            push(ch);
+        }
+
+        i++;
+    }
+
+    while(top != -1)
+    {
+        postfix[j] = pop();
+        j++;
+    }
+
+    postfix[j] = '\0';
+
+    printf("Postfix expression: %s\n", postfix);
+
+    return 0;
+}
+
+
+13. circular queue using array
+-------------------------------
+#include <stdio.h>
+#define SIZE 5
+
+int q[SIZE], front=-1, rear=-1;
+
+void insert() {
+    int x;
+    if((rear+1)%SIZE == front)
+        printf("Queue Full\n");
+    else {
+        printf("Enter value: ");
+        scanf("%d",&x);
+        if(front==-1) front=0;
+        rear=(rear+1)%SIZE;
+        q[rear]=x;
+    }
+}
+
+void delete() {
+    if(front==-1)
+        printf("Queue Empty\n");
+    else {
+        printf("Deleted: %d\n",q[front]);
+        if(front==rear) front=rear=-1;
+        else front=(front+1)%SIZE;
+    }
+}
+
+void display() {
+    int i;
+    if(front==-1) printf("Queue Empty\n");
+    else {
+        i=front;
+        while(1) {
+            printf("%d ",q[i]);
+            if(i==rear) break;
+            i=(i+1)%SIZE;
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int ch;
+    do {
+        printf("\n1.Insert 2.Delete 3.Display 4.Exit\n");
+        scanf("%d",&ch);
+        switch(ch) {
+            case 1: insert(); break;
+            case 2: delete(); break;
+            case 3: display(); break;
+        }
+    } while(ch!=4);
+    return 0;
+}
+
+
+14. singly linked list
+---------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *head=NULL;
+
+void insertBeg() {
+    struct node *n=malloc(sizeof(struct node));
+    printf("Enter value: ");
+    scanf("%d",&n->data);
+    n->next=head;
+    head=n;
+}
+
+void insertEnd() {
+    struct node *n=malloc(sizeof(struct node)), *t=head;
+    printf("Enter value: ");
+    scanf("%d",&n->data);
+    n->next=NULL;
+    if(head==NULL) head=n;
+    else {
+        while(t->next) t=t->next;
+        t->next=n;
+    }
+}
+
+void deleteBeg() {
+    struct node *t;
+    if(head==NULL) printf("List Empty\n");
+    else {
+        t=head;
+        head=head->next;
+        free(t);
+    }
+}
+
+void display() {
+    struct node *t=head;
+    if(head==NULL) printf("List Empty\n");
+    else {
+        while(t) {
+            printf("%d -> ",t->data);
+            t=t->next;
+        }
+        printf("NULL\n");
+    }
+}
+
+int main() {
+    int ch;
+    do {
+        printf("\n1.Insert Beginning 2.Insert End 3.Delete Beginning 4.Display 5.Exit\n");
+        scanf("%d",&ch);
+        switch(ch) {
+            case 1: insertBeg(); break;
+            case 2: insertEnd(); break;
+            case 3: deleteBeg(); break;
+            case 4: display(); break;
+        }
+    } while(ch!=5);
+    return 0;
+}
+
+
+
+15. doubly linked list
+--------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *prev,*next;
+};
+
+struct node *head=NULL;
+
+void insertBeg() {
+    struct node *n=malloc(sizeof(struct node));
+    printf("Enter value: ");
+    scanf("%d",&n->data);
+    n->prev=NULL;
+    n->next=head;
+    if(head) head->prev=n;
+    head=n;
+}
+
+void insertEnd() {
+    struct node *n=malloc(sizeof(struct node)), *t=head;
+    printf("Enter value: ");
+    scanf("%d",&n->data);
+    n->next=NULL;
+    if(head==NULL) {
+        n->prev=NULL;
+        head=n;
+    }
+    else {
+        while(t->next) t=t->next;
+        t->next=n;
+        n->prev=t;
+    }
+}
+
+void deleteBeg() {
+    struct node *t;
+    if(head==NULL) printf("List Empty\n");
+    else {
+        t=head;
+        head=head->next;
+        if(head) head->prev=NULL;
+        free(t);
+    }
+}
+
+void display() {
+    struct node *t=head;
+    if(head==NULL) printf("List Empty\n");
+    else {
+        while(t) {
+            printf("%d <-> ",t->data);
+            t=t->next;
+        }
+        printf("NULL\n");
+    }
+}
+
+int main() {
+    int ch;
+    do {
+        printf("\n1.Insert Beginning 2.Insert End 3.Delete Beginning 4.Display 5.Exit\n");
+        scanf("%d",&ch);
+        switch(ch) {
+            case 1: insertBeg(); break;
+            case 2: insertEnd(); break;
+            case 3: deleteBeg(); break;
+            case 4: display(); break;
+        }
+    } while(ch!=5);
+    return 0;
+}
+
+
+16. Binary Search Using Binary Search Tree (BST)
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* insert(struct Node *root, int x) {
+    if (root == NULL) {
+        root = malloc(sizeof(struct Node));
+        root->data = x;
+        root->left = root->right = NULL;
+    }
+    else if (x < root->data)
+        root->left = insert(root->left, x);
+    else
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+int search(struct Node *root, int x) {
+    if (root == NULL) return 0;
+    if (root->data == x) return 1;
+    if (x < root->data)
+        return search(root->left, x);
+    return search(root->right, x);
+}
+
+int main() {
+    struct Node *root = NULL;
+    int n, x, i, key;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &x);
+        root = insert(root, x);
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    if (search(root, key))
+        printf("Element Found");
+    else
+        printf("Element Not Found");
+
+    return 0;
+}
+
+
+17. DFS Traversal of Graph Using Adjacency Matrix
+#include <stdio.h>
+
+int a[20][20], visited[20], n;
+
+void dfs(int v) {
+    int i;
+    printf("%d ", v);
+    visited[v] = 1;
+
+    for (i = 0; i < n; i++) {
+        if (a[v][i] == 1 && !visited[i])
+            dfs(i);
+    }
+}
+
+int main() {
+    int i, j, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    printf("DFS Traversal: ");
+    dfs(start);
+
+    return 0;
+}
+
+
+18. BFS Traversal of Graph Using Adjacency Matrix
+#include <stdio.h>
+
+int main() {
+    int a[20][20], visited[20] = {0};
+    int q[20], n, i, j, front = 0, rear = 0, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    q[rear++] = start;
+    visited[start] = 1;
+
+    printf("BFS Traversal: ");
+
+    while (front < rear) {
+        int v = q[front++];
+        printf("%d ", v);
+
+        for (i = 0; i < n; i++) {
+            if (a[v][i] && !visited[i]) {
+                q[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+
+    return 0;
+}
+
+
+19. Selection Sort and Bubble Sort in Single Program
+#include <stdio.h>
+
+int main() {
+    int a[50], b[50], n, i, j, temp, min;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        b[i] = a[i];
+    }
+
+    for (i = 0; i < n - 1; i++) {
+        min = i;
+        for (j = i + 1; j < n; j++)
+            if (a[j] < a[min])
+                min = j;
+
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+
+    printf("Selection Sort: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (b[j] > b[j + 1]) {
+                temp = b[j];
+                b[j] = b[j + 1];
+                b[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nBubble Sort: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", b[i]);
+
+    return 0;
+}
+
+
+20. String Matching (Naive Algorithm)
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char text[100], pattern[50];
+    int i, j, n, m, found = 0;
+
+    printf("Enter text: ");
+    scanf("%99s", text);
+
+    printf("Enter pattern: ");
+    scanf("%49s", pattern);
+
+    n = strlen(text);
+    m = strlen(pattern);
+
+    for (i = 0; i <= n - m; i++) {
+        for (j = 0; j < m; j++) {
+            if (text[i + j] != pattern[j])
+                break;
+        }
+
+        if (j == m) {
+            printf("Pattern found at position %d", i);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found)
+        printf("Pattern not found");
+
+    return 0;
+}
+
+
+21. Merge Sort
+#include <stdio.h>
+
+void merge(int a[], int l, int m, int r) {
+    int b[100], i = l, j = m + 1, k = 0;
+
+    while (i <= m && j <= r) {
+        if (a[i] < a[j])
+            b[k++] = a[i++];
+        else
+            b[k++] = a[j++];
+    }
+
+    while (i <= m) b[k++] = a[i++];
+    while (j <= r) b[k++] = a[j++];
+
+    for (i = l, k = 0; i <= r; i++)
+        a[i] = b[k++];
+}
+
+void mergeSort(int a[], int l, int r) {
+    if (l < r) {
+        int m = (l + r) / 2;
+        mergeSort(a, l, m);
+        mergeSort(a, m + 1, r);
+        merge(a, l, m, r);
+    }
+}
+
+int main() {
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    mergeSort(a, 0, n - 1);
+
+    printf("Sorted Array: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+
+22. Kruskal's Algorithm
+#include <stdio.h>
+
+int parent[20];
+
+int find(int x) {
+    while (parent[x] != x)
+        x = parent[x];
+    return x;
+}
+
+int main() {
+    int a[50], b[50], w[50];
+    int n, e, i, j, temp, u, v, count = 0, cost = 0;
+
+    printf("Enter vertices and edges: ");
+    scanf("%d%d", &n, &e);
+
+    for (i = 0; i < e; i++) {
+        printf("Enter edge and weight: ");
+        scanf("%d%d%d", &a[i], &b[i], &w[i]);
+    }
+
+    for (i = 0; i < n; i++)
+        parent[i] = i;
+
+    for (i = 0; i < e - 1; i++) {
+        for (j = 0; j < e - i - 1; j++) {
+            if (w[j] > w[j + 1]) {
+                temp = w[j]; w[j] = w[j+1]; w[j+1] = temp;
+                temp = a[j]; a[j] = a[j+1]; a[j+1] = temp;
+                temp = b[j]; b[j] = b[j+1]; b[j+1] = temp;
+            }
+        }
+    }
+
+    printf("MST Edges:\n");
+
+    for (i = 0; i < e && count < n - 1; i++) {
+        u = find(a[i]);
+        v = find(b[i]);
+
+        if (u != v) {
+            parent[u] = v;
+            printf("%d - %d = %d\n", a[i], b[i], w[i]);
+            cost += w[i];
+            count++;
+        }
+    }
+
+    if (count == n - 1)
+        printf("Minimum Cost = %d", cost);
+    else
+        printf("Spanning tree not possible");
+
+    return 0;
+}
+
+
+23. Prim's Algorithm
+#include <stdio.h>
+
+#define INF 9999
+
+int main() {
+    int a[20][20], visited[20] = {0};
+    int n, i, j, edges = 0, min, u = 0, v = 0, cost = 0;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix (0 for no edge):\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+            if (i != j && a[i][j] == 0)
+                a[i][j] = INF;
+        }
+
+    visited[0] = 1;
+
+    printf("MST Edges:\n");
+
+    while (edges < n - 1) {
+        min = INF;
+
+        for (i = 0; i < n; i++) {
+            if (visited[i]) {
+                for (j = 0; j < n; j++) {
+                    if (!visited[j] && a[i][j] < min) {
+                        min = a[i][j];
+                        u = i;
+                        v = j;
+                    }
+                }
+            }
+        }
+
+        if (min == INF) {
+            printf("Spanning tree not possible");
+            return 0;
+        }
+
+        printf("%d - %d = %d\n", u, v, min);
+        cost += min;
+        visited[v] = 1;
+        edges++;
+    }
+
+    printf("Minimum Cost = %d", cost);
+
+    return 0;
+}
+
+
+24. Dijkstra's Algorithm
+#include <stdio.h>
+
+#define INF 9999
+
+int main() {
+    int a[20][20], d[20], visited[20] = {0};
+    int n, source, i, j, min, u;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix (0 for no edge):\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+            if (i != j && a[i][j] == 0)
+                a[i][j] = INF;
+        }
+
+    printf("Enter source vertex: ");
+    scanf("%d", &source);
+
+    for (i = 0; i < n; i++)
+        d[i] = INF;
+
+    d[source] = 0;
+
+    for (i = 0; i < n; i++) {
+        min = INF;
+        u = -1;
+
+        for (j = 0; j < n; j++)
+            if (!visited[j] && d[j] < min) {
+                min = d[j];
+                u = j;
+            }
+
+        if (u == -1) break;
+
+        visited[u] = 1;
+
+        for (j = 0; j < n; j++)
+            if (!visited[j] && a[u][j] != INF &&
+                d[u] + a[u][j] < d[j])
+                d[j] = d[u] + a[u][j];
+    }
+
+    printf("Shortest Distances:\n");
+    for (i = 0; i < n; i++) {
+        if (d[i] == INF)
+            printf("%d -> INF\n", i);
+        else
+            printf("%d -> %d\n", i, d[i]);
+    }
+
+    return 0;
+}
+
+
+25. Floyd's Algorithm (Floyd-Warshall)
+#include <stdio.h>
+
+#define INF 9999
+
+int main() {
+    int a[20][20], n, i, j, k;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix (9999 for no edge):\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    for (k = 0; k < n; k++) {
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                if (a[i][k] != INF && a[k][j] != INF &&
+                    a[i][k] + a[k][j] < a[i][j])
+                    a[i][j] = a[i][k] + a[k][j];
+            }
+        }
+    }
+
+    printf("Shortest Distance Matrix:\n");
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            if (a[i][j] == INF)
+                printf("INF ");
+            else
+                printf("%d ", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+26. Warshall's Algorithm
+#include <stdio.h>
+
+int main() {
+    int a[20][20], n, i, j, k;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+
+    for (k = 0; k < n; k++) {
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                a[i][j] = a[i][j] || (a[i][k] && a[k][j]);
+            }
+        }
+    }
+
+    printf("Transitive Closure:\n");
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++)
+            printf("%d ", a[i][j]);
+        printf("\n");
+    }
+
+    return 0;
+}
